@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luan Forma – Treino personalizado</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800&display=swap" rel="stylesheet">
+<title>Luan Forma – Treino personalizado</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--tx:#14181f;--mut:#667085;--pri:#15803d;--prt:#fff;--bd:#e4e7ec;--ac:#e8f7ee;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--card:#1a2029;--tx:#eef1f5;--mut:#9aa4b2;--bd:#2a3340;--ac:#12301f;--pri:#22c55e;--prt:#0f1318;color-scheme:dark}}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+:root:root:root{--bg:#050505;--card:#121212;--tx:#f2f2f2;--mut:#9a9a9a;--pri:#22c55e;--prt:#000;--bd:#242424;--ac:#0d2415;color-scheme:dark}button,input,select,textarea{font-family:inherit}body{background:var(--bg);color:var(--tx);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 #app{max-width:480px;margin:0 auto;padding:16px 16px 96px}
-h1{font:800 22px/1.2 Outfit,system-ui,sans-serif;margin:4px 0 2px}h2{font-size:17px;margin:20px 0 8px}p{margin:0}
+h1{font:700 22px/1.2 Inter,system-ui,sans-serif;margin:4px 0 2px}h2{font-size:17px;margin:20px 0 8px}p{margin:0}
 .mut{color:var(--mut);font-size:14px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:10px}
 .row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}
@@ -99,7 +99,7 @@ ${a.zap?`<a class="btn sec" target="_blank" rel="noopener" href="${wa(a.zap,"Ol�
 <div style="height:10px"></div><button class="x" onclick="delAluno('${a.id}')">Excluir aluno</button>`}
 if(ui.sheet==="treino"){const t=T.find(x=>x.id===ui.id),a=A.find(x=>x.id===t.aluno);
 sh=`<div class="row sp"><h1>${esc(t.nome)}</h1><button class="x" onclick="closeSheet()">Fechar</button></div><p class="mut">${esc(a?a.nome:"")}</p><div style="height:10px"></div>
-<div class="card"><pre>${esc(txt(t))}</pre></div>
+<div class="card"><pre>${esc(txt(t))}</pre></div><div class="chips" style="gap:12px">${t.itens.map(e=>`<div style="flex:none;width:84px">${anim(e.n,84)}<p class="mut" style="font-size:11px">${esc(e.n)}</p></div>`).join("")}</div>
 <div class="row"><button class="btn sec" onclick="copy(txt(S.treinos.find(x=>x.id==='${t.id}')))">Copiar</button><a class="btn" target="_blank" rel="noopener" href="${wa(a&&a.zap,txt(t))}">Enviar ao aluno</a></div>
 <div style="height:10px"></div><button class="x" onclick="S.treinos=S.treinos.filter(x=>x.id!=='${t.id}');save();closeSheet()">Excluir treino</button>`}
 if(ui.sheet==="fbNovo")sh=fbSheet();if(ui.sheet==="montar"){const d=ui.draft;
@@ -108,7 +108,7 @@ sh=`<div class="row sp"><h1>Novo treino</h1><button class="x" onclick="closeShee
 <label>Nome do treino</label><input value="${esc(d.nome)}" oninput="ui.draft.nome=this.value">
 <h2>1. Toque para adicionar</h2><div class="chips">${Object.keys(LIB).map(g=>`<button class="chip ${ui.grp===g?"on":""}" onclick="ui.grp='${g}';render()">${g}</button>`).join("")}</div>
 <div class="chips" style="flex-wrap:wrap;overflow:visible">${LIB[ui.grp].map(e=>`<button class="chip" onclick="addEx('${e}')">＋ ${e}</button>`).join("")}</div>
-<h2>2. Ajuste séries e repetições</h2>${d.itens.length?d.itens.map((e,i)=>`<div class="ex"><b>${esc(e.n)} <button class="x" style="min-height:24px" onclick="ui.draft.itens.splice(${i},1);render()">remover</button></b>
+<h2>2. Ajuste séries e repetições</h2>${d.itens.length?d.itens.map((e,i)=>`<div class="ex"><b style="display:flex;align-items:center;gap:10px">${anim(e.n,56)}<span style="flex:1">${esc(e.n)}</span><button class="x" style="min-height:24px" onclick="ui.draft.itens.splice(${i},1);render()">remover</button></b>
 <span class="mut">Séries</span><span class="mut">Reps</span><span class="mut">Desc. s</span>
 <span></span><input inputmode="numeric" value="${e.s}" oninput="ui.draft.itens[${i}].s=this.value"><input inputmode="numeric" value="${e.r}" oninput="ui.draft.itens[${i}].r=this.value"><input inputmode="numeric" value="${e.d}" oninput="ui.draft.itens[${i}].d=this.value"></div>`).join(""):'<p class="mut">Nenhum exercício ainda.</p>'}
 <div style="height:14px"></div><button class="btn" onclick="saveTreino()">Salvar treino</button>`}
@@ -132,20 +132,20 @@ function iaView(){
 const A=S.alunos;
 return `<h1>IA ✨</h1><p class="mut">Descreva o que precisa e a IA monta a prescrição.</p><div style="height:12px"></div>
 <label>Aluno (opcional: usa objetivo, nível e restrições)</label><select onchange="ia.aluno=this.value;render()"><option value="">Sem aluno</option>${A.map(a=>`<option value="${a.id}" ${a.id===ia.aluno?"selected":""}>${esc(a.nome)}</option>`).join("")}</select>
-${iaNote()}<label>Seu pedido</label><textarea rows="4" placeholder="Ex.: treino de costas e bíceps, 50 minutos, nível intermediário" oninput="ia.prompt=this.value">${esc(ia.prompt)}</textarea>
+${iaNote()}<label>Objetivo</label><select onchange="ia.obj=this.value">${["Hipertrofia","Emagrecimento","Força","Condicionamento"].map(o=>`<option ${o===ia.obj?"selected":""}>${o}</option>`).join("")}</select><div class="row"><div style="flex:1"><label>Dias por semana</label><select onchange="ia.dias=this.value">${[2,3,4,5].map(o=>`<option ${String(o)===ia.dias?"selected":""}>${o}</option>`).join("")}</select></div><div style="flex:1"><label>Local</label><select onchange="ia.local=this.value">${["Academia","Casa","Ao ar livre"].map(o=>`<option ${o===ia.local?"selected":""}>${o}</option>`).join("")}</select></div></div><label>Detalhes (opcional)</label><textarea rows="4" placeholder="Ex.: treino de costas e bíceps, 50 minutos, nível intermediário" oninput="ia.prompt=this.value">${esc(ia.prompt)}</textarea>
 <div class="chips">${IAEX.map((e,i)=>`<button class="chip" onclick="ia.prompt=IAEX[${i}];render()">${esc(e.split(",")[0])}</button>`).join("")}</div>
 <button class="btn" ${ia.busy?"disabled":""} onclick="gerarIA()">${ia.busy?"Gerando…":"✨ Gerar treino"}</button>
 ${ia.err?`<p class="mut" style="margin-top:12px">${esc(ia.err)}</p>`:""}
-${(ia.out||[]).map((t,i)=>`<div class="card" style="margin-top:12px"><b>${esc(t.nome)}</b>${t.itens.map(e=>`<p class="mut">${esc(e.n)} — ${esc(e.s)}x${esc(e.r)} • ${esc(e.d)}s</p>`).join("")}${t.nota?`<p style="margin:8px 0;font-size:14px">💡 ${esc(t.nota)}</p>`:""}<button class="btn ${t.saved?"sec":""}" ${t.saved?"disabled":""} onclick="saveIA(${i})">${t.saved?"Salvo ✓":"Salvar para o aluno"}</button></div>`).join("")}`}
+${(ia.out||[]).map((t,i)=>`<div class="card" style="margin-top:12px"><b>${esc(t.nome)}</b>${t.itens.map(e=>`<div class="row" style="margin:8px 0">${anim(e.n,48)}<p class="mut">${esc(e.n)} — ${esc(e.s)}x${esc(e.r)} • ${esc(e.d)}s</p></div>`).join("")}${t.nota?`<p style="margin:8px 0;font-size:14px">💡 ${esc(t.nota)}</p>`:""}<button class="btn ${t.saved?"sec":""}" ${t.saved?"disabled":""} onclick="saveIA(${i})">${t.saved?"Salvo ✓":"Salvar para o aluno"}</button></div>`).join("")}`}
 async function gerarIA(){
-const p=ia.prompt.trim();if(!p)return toast("Descreva o treino");
+const p=(ia.prompt.trim()+" Objetivo: "+ia.obj+"; "+ia.dias+" dias por semana; local: "+ia.local+".").trim();
 let sm=null;try{sm=window.claude?await claude.use("sample"):null}catch(e){}
 if(!sm){ia.err="A IA só funciona na página publicada, aberta no Claude.";return render()}
 ia.busy=true;ia.err="";ia.out=null;render();
 const a=S.alunos.find(x=>x.id===ia.aluno);
 const ctx=a?`Aluno: ${a.nome}; objetivo: ${a.obj}; nível: ${a.niv}; observações: ${a.ob||"nenhuma"}.`:"";
 try{
-const r=await sm.json(`Você é assistente de um personal trainer. Monte a prescrição pedida. Responda SOMENTE com JSON no formato {"treinos":[{"nome":"Treino A","nota":"dica curta","itens":[{"n":"Agachamento","s":3,"r":"12","d":60}]}]}. Use de 5 a 8 exercícios por treino, nomes em português, r pode ser faixa como "8-12", d em segundos. Respeite lesões e restrições. Pedido do personal: ${p}\n${ctx}\n${fbCtx(a)}`);
+const r=await sm.json(`Você é assistente de um personal trainer. Monte a prescrição pedida. Responda SOMENTE com JSON no formato {"treinos":[{"nome":"Treino A","nota":"dica curta","itens":[{"n":"Agachamento","s":3,"r":"12","d":60}]}]}. Use de 5 a 8 exercícios por treino, use SOMENTE nomes desta lista: ${Object.keys(MOV).join(", ")}. Gere um treino por dia de treino (máximo 4). r pode ser faixa como "8-12", d em segundos. Respeite lesões e restrições. Pedido do personal: ${p}\n${ctx}\n${fbCtx(a)}`);
 ia.out=(r.treinos||[]).map(t=>({nome:String(t.nome||"Treino"),nota:t.nota?String(t.nota):"",itens:(t.itens||[]).map(e=>({n:String(e.n),s:+e.s||3,r:String(e.r||"12"),d:+e.d||60}))})).filter(t=>t.itens.length);
 if(!ia.out.length)ia.err="A IA não retornou um treino. Tente detalhar mais."
 }catch(e){ia.err=e&&e.code==="not_granted"?"Permissão negada para usar a IA.":"Não foi possível gerar agora. Tente de novo."}
@@ -154,7 +154,16 @@ function saveIA(i){
 if(!ia.aluno)return toast("Escolha um aluno acima");
 const t=ia.out[i];S.treinos.push({id:uid(),aluno:ia.aluno,nome:t.nome,itens:t.itens});save();t.saved=true;render();toast("Treino salvo ✓")}
 const MARK=(b,f)=>`<svg viewBox="0 0 120 120" aria-hidden="true" style="display:block;width:100%;height:100%"><rect width="120" height="120" rx="28" fill="${b}"/><rect x="34" y="24" width="16" height="66" rx="8" fill="${f}"/><rect x="34" y="74" width="46" height="16" rx="8" fill="${f}"/><circle cx="92" cy="82" r="13" fill="none" stroke="${f}" stroke-width="7"/></svg>`;
-function brand(){return `<div class="row" style="margin-bottom:14px"><div style="width:44px;height:44px;flex:none">${MARK("#15803d","#fff")}</div><div style="font:800 22px/1 Outfit,system-ui,sans-serif;letter-spacing:1.5px">LUAN<div style="font:500 10px/1 Outfit,system-ui,sans-serif;letter-spacing:.42em;color:var(--pri);margin-top:5px">FORMA</div></div></div>`}
+function brand(){return `<div class="row" style="margin-bottom:14px"><div style="width:44px;height:44px;flex:none">${MARK("#22c55e","#000")}</div><div style="font:700 22px/1 Inter,system-ui,sans-serif;letter-spacing:1.5px">LUAN<div style="font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.42em;color:var(--pri);margin-top:5px">FORMA</div></div></div>`}
+Object.assign(ia,{obj:"Hipertrofia",dias:"3",local:"Academia"});
+const RAW={Peito:"Supino reto=pu,Supino inclinado=pu,Supino com halteres=pu,Flexão de braço=pu,Crucifixo=lr,Crossover=lr,Peck deck=lr,Paralelas=pu",Costas:"Puxada frontal=pl,Pulldown=pl,Barra fixa=pl,Remada curvada=rw,Remada baixa=rw,Remada unilateral=rw,Levantamento terra=dl,Hiperextensão=dl",Pernas:"Agachamento=sq,Agachamento búlgaro=lu,Afundo=lu,Leg press=sq,Cadeira extensora=lg,Mesa flexora=lg,Stiff=dl,Elevação pélvica=cr,Cadeira abdutora=lg,Panturrilha em pé=cf,Panturrilha sentado=cf",Ombros:"Desenvolvimento=pr,Desenvolvimento Arnold=pr,Elevação lateral=lr,Elevação frontal=lr,Remada alta=cu,Face pull=rw,Encolhimento=cf",Braços:"Rosca direta=cu,Rosca martelo=cu,Rosca alternada=cu,Rosca concentrada=cu,Tríceps corda=tr,Tríceps testa=tr,Tríceps francês=tr,Mergulho no banco=pu",Core:"Prancha=pk,Prancha lateral=pk,Abdominal=cr,Abdominal infra=cr,Elevação de pernas=cr,Russian twist=cr",Cardio:"Esteira=ca,Bicicleta=ca,Corda=ca,Escada=ca,Burpee=ca,Polichinelo=ca"};
+const MOV={};Object.keys(RAW).forEach(g=>{LIB[g]=RAW[g].split(",").map(s=>{const[n,c]=s.split("=");MOV[n]=c;return n})});
+const PAT={sq:[[50,20,50,30,50,55,52,73,50,92,56,38,52,30],[38,28,40,38,30,62,55,62,50,92,46,44,41,37],1],dl:[[50,20,50,30,50,55,51,73,50,92,52,45,53,58],[77,45,68,48,40,55,46,73,50,92,68,62,66,78],1],pu:[[66,58,58,62,40,72,26,80,12,88,58,76,58,88],[66,78,58,80,40,82,26,86,12,88,64,85,58,88],0],pr:[[50,20,50,30,50,55,50,73,50,92,57,38,54,28],[50,20,50,30,50,55,50,73,50,92,53,20,52,6],1],pl:[[40,40,40,50,40,78,60,72,62,92,48,30,52,12],[40,40,40,50,40,78,60,72,62,92,34,60,48,46],1],rw:[[77,45,68,48,40,55,46,73,50,92,68,62,67,78],[77,45,68,48,40,55,46,73,50,92,56,52,62,62],1],cu:[[50,20,50,30,50,55,50,73,50,92,50,43,54,56],[50,20,50,30,50,55,50,73,50,92,50,43,60,33],1],lr:[[50,20,50,30,50,55,50,73,50,92,50,43,52,56],[50,20,50,30,50,55,50,73,50,92,62,36,74,34],1],cr:[[70,87,62,89,42,89,32,76,22,91,58,82,66,80],[58,68,54,74,42,89,32,76,22,91,50,70,58,66],0],pk:[[68,72,60,76,42,82,28,86,14,90,62,88,72,88],[68,70,60,74,42,80,28,85,14,90,62,88,72,88],0],ca:[[54,20,52,30,50,55,62,62,52,76,60,44,68,38],[54,22,52,32,50,53,40,64,30,78,42,44,36,52],0],lg:[[32,35,32,45,35,70,55,72,55,90,40,60,46,68],[32,35,32,45,35,70,55,72,80,72,40,60,46,68],0],tr:[[50,20,50,30,50,55,50,73,50,92,53,18,46,28],[50,20,50,30,50,55,50,73,50,92,53,18,53,3],1],cf:[[50,20,50,30,50,55,50,73,50,92,50,43,50,55],[50,15,50,25,50,50,50,69,50,92,50,38,50,50],0],lu:[[50,20,50,30,50,55,50,73,50,92,50,43,50,55],[48,35,48,45,48,68,62,74,62,92,48,55,48,66],0]};
+function movOf(n){if(MOV[n])return MOV[n];const l=n.toLowerCase(),k=Object.keys(MOV).find(x=>l.includes(x.toLowerCase())||x.toLowerCase().includes(l));return k?MOV[k]:"cu"}
+function anim(n,s){return `<svg data-m="${movOf(n)}" viewBox="0 0 100 100" role="img" aria-label="Movimento: ${esc(n)}" style="width:${s}px;height:${s}px;flex:none;background:var(--ac);border-radius:12px"><line x1="6" y1="93" x2="94" y2="93" stroke="var(--mut)" opacity=".4" stroke-width="2"/><g stroke="var(--pri)" stroke-width="4.5" stroke-linecap="round" fill="none"><line/><line/><line/><line/><line/><circle r="6" fill="var(--pri)" stroke="none"/><circle r="3.5" stroke-width="3"/></g></svg>`}
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,SEG=[[2,4],[4,6],[6,8],[2,10],[10,12]];
+function tick(t){const k=RM?.5:(1-Math.cos(t/1000*2.6))/2;document.querySelectorAll("svg[data-m]").forEach(s=>{const p=PAT[s.dataset.m]||PAT.cu,q=p[0].map((a,i)=>a+(p[1][i]-a)*k),L=s.querySelectorAll("g line"),C=s.querySelectorAll("g circle");SEG.forEach((g,i)=>{L[i].setAttribute("x1",q[g[0]]);L[i].setAttribute("y1",q[g[0]+1]);L[i].setAttribute("x2",q[g[1]]);L[i].setAttribute("y2",q[g[1]+1])});C[0].setAttribute("cx",q[0]);C[0].setAttribute("cy",q[1]);C[1].setAttribute("cx",q[12]);C[1].setAttribute("cy",q[13]);C[1].style.display=p[2]?"":"none"});requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
 S.fb=S.fb||[];
 const RPEL=["","Muito leve","Leve","Leve","Moderado","Moderado","Moderado","Intenso","Intenso","Muito intenso","Máximo"];
 let fd={aluno:"",rpe:0,dor:false,txt:""};
