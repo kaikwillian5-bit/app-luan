@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luan Forma – Treino personalizado</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Luan Forma – Treino personalizado</title><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--tx:#14181f;--mut:#667085;--pri:#15803d;--prt:#fff;--bd:#e4e7ec;--ac:#e8f7ee;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--card:#1a2029;--tx:#eef1f5;--mut:#9aa4b2;--bd:#2a3340;--ac:#12301f;--pri:#22c55e;--prt:#0f1318;color-scheme:dark}}
 *{box-sizing:border-box}html,body{margin:0}
-:root:root:root{--bg:#050505;--card:#121212;--tx:#f2f2f2;--mut:#9a9a9a;--pri:#22c55e;--prt:#000;--bd:#242424;--ac:#0d2415;color-scheme:dark}button,input,select,textarea{font-family:inherit}body{background:var(--bg);color:var(--tx);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root:root:root{--bg:#050505;--card:#121212;--tx:#f2f2f2;--mut:#9a9a9a;--pri:#22c55e;--prt:#000;--bd:#242424;--ac:#0d2415;color-scheme:dark}button,input,select,textarea{font-family:inherit}div,button,a,input,select,textarea,svg{border-radius:6px!important}.panel{border-radius:10px 10px 0 0!important}.ic{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav .ic{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.45 "Chakra Petch",system-ui,-apple-system,"Segoe UI",sans-serif}
 #app{max-width:480px;margin:0 auto;padding:16px 16px 96px}
-h1{font:700 22px/1.2 Inter,system-ui,sans-serif;margin:4px 0 2px}h2{font-size:17px;margin:20px 0 8px}p{margin:0}
+h1{font:700 22px/1.2 "Chakra Petch",system-ui,sans-serif;margin:4px 0 2px}h2{font-size:17px;margin:20px 0 8px}p{margin:0}
 .mut{color:var(--mut);font-size:14px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:10px}
 .row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}
@@ -47,11 +47,11 @@ try{const r=localStorage.getItem("fitpro");if(r)S=JSON.parse(r)}catch(e){}
 const save=()=>{try{localStorage.setItem("fitpro",JSON.stringify(S))}catch(e){}};
 let ui={tab:"home",sheet:null,id:null,grp:"Peito",draft:null,tpl:0,q:""};
 const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>noEmo(String(s??"")).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ini=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)}
-const wa=(z,t)=>{let d=(z||"").replace(/\D/g,"");if(d&&d.length<=11)d="55"+d;return`https://wa.me/${d}?text=${encodeURIComponent(t)}`};
-function copy(t){try{navigator.clipboard.writeText(t).then(()=>toast("Copiado!"),()=>toast("Selecione e copie o texto"))}catch(e){toast("Selecione e copie o texto")}}
+const wa=(z,t)=>{let d=(z||"").replace(/\D/g,"");if(d&&d.length<=11)d="55"+d;return`https://wa.me/${d}?text=${encodeURIComponent(noEmo(t))}`};
+function copy(t){try{navigator.clipboard.writeText(noEmo(t)).then(()=>toast("Copiado!"),()=>toast("Selecione e copie o texto"))}catch(e){toast("Selecione e copie o texto")}}
 function txt(t){const a=S.alunos.find(x=>x.id===t.aluno);return`🏋️ ${t.nome} – ${a?a.nome:""}\n\n`+t.itens.map((e,i)=>`${i+1}. ${e.n}: ${e.s}x${e.r} (descanso ${e.d}s)`).join("\n")+`\n\nQualquer dúvida, me chame! 💪\n— Luan Forma`}
 function go(t){ui.tab=t;ui.sheet=null;render()}
 function render(){
@@ -83,7 +83,7 @@ v=`<h1>Divulgar</h1><p class="mut">Preencha uma vez e gere posts prontos.</p><di
 <h2>Escolha um modelo</h2><div class="chips">${["Vagas abertas","Resultado","Indicação"].map((n,i)=>`<button class="chip ${ui.tpl===i?"on":""}" onclick="ui.tpl=${i};render()">${n}</button>`).join("")}</div>
 <div class="card"><pre>${esc(post)}</pre></div>
 <div class="row"><button class="btn sec" onclick="copy(TPL[ui.tpl](S.perfil))">Copiar</button><a class="btn" target="_blank" rel="noopener" href="${wa("",post)}">Enviar no WhatsApp</a></div>`}
-if(ui.tab==="ia")v=iaView();if(ui.tab==="fb")v=fbView();let sh="";
+if(ui.tab==="ia")v=iaView();if(ui.tab==="fb")v=fbView();if(ui.tab==="treinos")v=treinosView();let sh="";
 if(ui.sheet==="novoAluno")sh=`<div class="row sp"><h1>Novo aluno</h1><button class="x" onclick="closeSheet()">Fechar</button></div>
 <label>Nome</label><input id="n"><label>WhatsApp</label><input id="z" inputmode="tel">
 <label>Objetivo</label><select id="o"><option>Emagrecer</option><option>Ganhar massa</option><option>Condicionamento</option><option>Saúde / reabilitação</option></select>
@@ -102,19 +102,19 @@ sh=`<div class="row sp"><h1>${esc(t.nome)}</h1><button class="x" onclick="closeS
 <div class="card"><pre>${esc(txt(t))}</pre></div><div class="chips" style="gap:12px">${t.itens.map(e=>`<div style="flex:none;width:84px">${anim(e.n,84)}<p class="mut" style="font-size:11px">${esc(e.n)}</p></div>`).join("")}</div>
 <div class="row"><button class="btn sec" onclick="copy(txt(S.treinos.find(x=>x.id==='${t.id}')))">Copiar</button><a class="btn" target="_blank" rel="noopener" href="${wa(a&&a.zap,txt(t))}">Enviar ao aluno</a></div>
 <div style="height:10px"></div><button class="x" onclick="S.treinos=S.treinos.filter(x=>x.id!=='${t.id}');save();closeSheet()">Excluir treino</button>`}
-if(ui.sheet==="fbNovo")sh=fbSheet();if(ui.sheet==="montar"){const d=ui.draft;
+if(ui.sheet==="fbNovo")sh=fbSheet();if(ui.sheet==="exNovo")sh=exSheet();if(ui.sheet==="montar"){const d=ui.draft;
 sh=`<div class="row sp"><h1>Novo treino</h1><button class="x" onclick="closeSheet()">Fechar</button></div>
 <label>Aluno</label><select onchange="ui.draft.aluno=this.value">${A.map(a=>`<option value="${a.id}" ${a.id===d.aluno?"selected":""}>${esc(a.nome)}</option>`).join("")}</select>
 <label>Nome do treino</label><input value="${esc(d.nome)}" oninput="ui.draft.nome=this.value">
-<h2>1. Toque para adicionar</h2><div class="chips">${Object.keys(LIB).map(g=>`<button class="chip ${ui.grp===g?"on":""}" onclick="ui.grp='${g}';render()">${g}</button>`).join("")}</div>
-<div class="chips" style="flex-wrap:wrap;overflow:visible">${LIB[ui.grp].map(e=>`<button class="chip" onclick="addEx('${e}')">＋ ${e}</button>`).join("")}</div>
+${modelChips()}<h2>1. Toque para adicionar</h2><div class="chips">${Object.keys(LIB).map(g=>`<button class="chip ${ui.grp===g?"on":""}" onclick="ui.grp='${g}';render()">${g}</button>`).join("")}</div>
+<div class="chips" style="flex-wrap:wrap;overflow:visible">${libOf(ui.grp).map(e=>`<button class="chip" onclick="addEx('${e}')">＋ ${e}</button>`).join("")}<button class="chip" onclick="openSheet('exNovo')">Novo exercício</button></div>
 <h2>2. Ajuste séries e repetições</h2>${d.itens.length?d.itens.map((e,i)=>`<div class="ex"><b style="display:flex;align-items:center;gap:10px">${anim(e.n,56)}<span style="flex:1">${esc(e.n)}</span><button class="x" style="min-height:24px" onclick="ui.draft.itens.splice(${i},1);render()">remover</button></b>
 <span class="mut">Séries</span><span class="mut">Reps</span><span class="mut">Desc. s</span>
 <span></span><input inputmode="numeric" value="${e.s}" oninput="ui.draft.itens[${i}].s=this.value"><input inputmode="numeric" value="${e.r}" oninput="ui.draft.itens[${i}].r=this.value"><input inputmode="numeric" value="${e.d}" oninput="ui.draft.itens[${i}].d=this.value"></div>`).join(""):'<p class="mut">Nenhum exercício ainda.</p>'}
-<div style="height:14px"></div><button class="btn" onclick="saveTreino()">Salvar treino</button>`}
-const nav=[["home","🏠","Início"],["alunos","👥","Alunos"],["treinos","📋","Treinos"],["fb","📊","Feedback"],["ia","✨","IA"],["divulgar","📣","Divulgar"]];
+<div style="height:14px"></div><button class="btn" onclick="saveTreino()">Salvar treino</button><div style="height:10px"></div><button class="btn sec" onclick="saveModelo()">Salvar como modelo</button>`}
+const nav=[["home","🏠","Início"],["alunos","👥","Alunos"],["treinos","📋","Treinos"],["fb","📊","Feedback"],["ia","✨","IA"]];
 const ae=document.activeElement&&document.activeElement.id;
-$("#app").innerHTML=v+`<nav><div>${nav.map(n=>`<button class="${ui.tab===n[0]?"on":""}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join("")}</div></nav>`+(sh?`<div class="ov" onclick="if(event.target===this)closeSheet()"><div class="panel">${sh}</div></div>`:"")}
+$("#app").innerHTML=fin(top()+v+`<nav><div>${nav.map(n=>`<button class="${ui.tab===n[0]?"on":""}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join("")}</div></nav>`+(sh?`<div class="ov" onclick="if(event.target===this)closeSheet()"><div class="panel">${sh}</div></div>`:""))}
 function lista(){const q=ui.q.toLowerCase(),L=S.alunos.filter(a=>a.nome.toLowerCase().includes(q));
 return L.length?L.map(a=>`<div class="card row" onclick="ui.id='${a.id}';openSheet('aluno')"><div class="av">${esc(ini(a.nome))}</div><div><b>${esc(a.nome)}</b><p class="mut">${esc(a.obj)} • ${S.treinos.filter(t=>t.aluno===a.id).length} treinos</p></div></div>`).join(""):`<div class="card mut">Nenhum aluno encontrado. Toque em “＋ Novo” para cadastrar.</div>`}
 function openSheet(s){ui.sheet=s;render()}
@@ -160,10 +160,44 @@ const RAW={Peito:"Supino reto=pu,Supino inclinado=pu,Supino com halteres=pu,Flex
 const MOV={};Object.keys(RAW).forEach(g=>{LIB[g]=RAW[g].split(",").map(s=>{const[n,c]=s.split("=");MOV[n]=c;return n})});
 const PAT={sq:[[50,20,50,30,50,55,52,73,50,92,56,38,52,30],[38,28,40,38,30,62,55,62,50,92,46,44,41,37],1],dl:[[50,20,50,30,50,55,51,73,50,92,52,45,53,58],[77,45,68,48,40,55,46,73,50,92,68,62,66,78],1],pu:[[66,58,58,62,40,72,26,80,12,88,58,76,58,88],[66,78,58,80,40,82,26,86,12,88,64,85,58,88],0],pr:[[50,20,50,30,50,55,50,73,50,92,57,38,54,28],[50,20,50,30,50,55,50,73,50,92,53,20,52,6],1],pl:[[40,40,40,50,40,78,60,72,62,92,48,30,52,12],[40,40,40,50,40,78,60,72,62,92,34,60,48,46],1],rw:[[77,45,68,48,40,55,46,73,50,92,68,62,67,78],[77,45,68,48,40,55,46,73,50,92,56,52,62,62],1],cu:[[50,20,50,30,50,55,50,73,50,92,50,43,54,56],[50,20,50,30,50,55,50,73,50,92,50,43,60,33],1],lr:[[50,20,50,30,50,55,50,73,50,92,50,43,52,56],[50,20,50,30,50,55,50,73,50,92,62,36,74,34],1],cr:[[70,87,62,89,42,89,32,76,22,91,58,82,66,80],[58,68,54,74,42,89,32,76,22,91,50,70,58,66],0],pk:[[68,72,60,76,42,82,28,86,14,90,62,88,72,88],[68,70,60,74,42,80,28,85,14,90,62,88,72,88],0],ca:[[54,20,52,30,50,55,62,62,52,76,60,44,68,38],[54,22,52,32,50,53,40,64,30,78,42,44,36,52],0],lg:[[32,35,32,45,35,70,55,72,55,90,40,60,46,68],[32,35,32,45,35,70,55,72,80,72,40,60,46,68],0],tr:[[50,20,50,30,50,55,50,73,50,92,53,18,46,28],[50,20,50,30,50,55,50,73,50,92,53,18,53,3],1],cf:[[50,20,50,30,50,55,50,73,50,92,50,43,50,55],[50,15,50,25,50,50,50,69,50,92,50,38,50,50],0],lu:[[50,20,50,30,50,55,50,73,50,92,50,43,50,55],[48,35,48,45,48,68,62,74,62,92,48,55,48,66],0]};
 function movOf(n){if(MOV[n])return MOV[n];const l=n.toLowerCase(),k=Object.keys(MOV).find(x=>l.includes(x.toLowerCase())||x.toLowerCase().includes(l));return k?MOV[k]:"cu"}
-function anim(n,s){return `<svg data-m="${movOf(n)}" viewBox="0 0 100 100" role="img" aria-label="Movimento: ${esc(n)}" style="width:${s}px;height:${s}px;flex:none;background:var(--ac);border-radius:12px"><line x1="6" y1="93" x2="94" y2="93" stroke="var(--mut)" opacity=".4" stroke-width="2"/><g stroke="var(--pri)" stroke-width="4.5" stroke-linecap="round" fill="none"><line/><line/><line/><line/><line/><circle r="6" fill="var(--pri)" stroke="none"/><circle r="3.5" stroke-width="3"/></g></svg>`}
+function animFig(n,s){return `<svg data-m="${movOf(n)}" viewBox="0 0 100 100" role="img" aria-label="Movimento: ${esc(n)}" style="width:${s}px;height:${s}px;flex:none;background:var(--ac);border-radius:12px"><line x1="6" y1="93" x2="94" y2="93" stroke="var(--mut)" opacity=".4" stroke-width="2"/><g stroke="var(--pri)" stroke-width="4.5" stroke-linecap="round" fill="none"><line/><line/><line/><line/><line/><circle r="6" fill="var(--pri)" stroke="none"/><circle r="3.5" stroke-width="3"/></g></svg>`}
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,SEG=[[2,4],[4,6],[6,8],[2,10],[10,12]];
 function tick(t){const k=RM?.5:(1-Math.cos(t/1000*2.6))/2;document.querySelectorAll("svg[data-m]").forEach(s=>{const p=PAT[s.dataset.m]||PAT.cu,q=p[0].map((a,i)=>a+(p[1][i]-a)*k),L=s.querySelectorAll("g line"),C=s.querySelectorAll("g circle");SEG.forEach((g,i)=>{L[i].setAttribute("x1",q[g[0]]);L[i].setAttribute("y1",q[g[0]+1]);L[i].setAttribute("x2",q[g[1]]);L[i].setAttribute("y2",q[g[1]+1])});C[0].setAttribute("cx",q[0]);C[0].setAttribute("cy",q[1]);C[1].setAttribute("cx",q[12]);C[1].setAttribute("cy",q[13]);C[1].style.display=p[2]?"":"none"});requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
+S.modelos=S.modelos||[];S.custom=S.custom||[];S.media=S.media||{};
+const GRPAT={Peito:"pu",Costas:"rw",Pernas:"sq",Ombros:"pr","Braços":"cu",Core:"cr",Cardio:"ca"};
+S.custom.forEach(c=>{MOV[c.n]=GRPAT[c.g]||"cu"});
+const MODELOS=[["Full body iniciante","Agachamento:3:12:60,Supino reto:3:12:60,Remada baixa:3:12:60,Desenvolvimento:3:12:60,Prancha:3:30s:45"],["Peito e tríceps","Supino reto:4:10:75,Supino inclinado:3:10:75,Crucifixo:3:12:60,Tríceps corda:3:12:60,Tríceps testa:3:10:60"],["Costas e bíceps","Puxada frontal:4:10:75,Remada curvada:3:10:75,Remada unilateral:3:12:60,Rosca direta:3:12:60,Rosca martelo:3:12:60"],["Pernas e glúteos","Agachamento:4:10:90,Leg press:3:12:75,Afundo:3:12:60,Stiff:3:10:75,Elevação pélvica:3:12:60,Panturrilha em pé:4:15:45"],["Ombros e core","Desenvolvimento:4:10:75,Elevação lateral:3:12:45,Elevação frontal:3:12:45,Abdominal:3:15:45,Prancha:3:40s:45"],["Cardio e queima","Esteira:1:20 min:0,Burpee:4:12:30,Corda:4:60s:30,Polichinelo:3:30:30"]].map(m=>({nome:m[0],itens:m[1].split(",").map(s=>{const p=s.split(":");return{n:p[0],s:+p[1],r:p[2],d:+p[3]}})}));
+const libOf=g=>LIB[g].concat(S.custom.filter(c=>c.g===g).map(c=>c.n));
+const allMod=()=>MODELOS.concat(S.modelos);
+const ICP={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"/><path d="M16 5a3.5 3.5 0 010 7M18 14c2 .7 3.2 2.6 3.5 6"/>',list:'<rect x="5" y="3" width="14" height="18"/><path d="M9 8h6M9 12h6M9 16h4"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',mega:'<path d="M3 10v4h4l8 5V5L7 10z"/><path d="M18 9a4 4 0 010 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 00-4-10z"/>',dumb:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>'};
+const ICM={127968:"home",128101:"users",128203:"list",128202:"chart",10024:"spark",128227:"mega",65291:"plus",9888:"alert",128161:"bulb",127947:"dumb"};
+const ICR=/\u{1F3E0}|\u{1F465}|\u{1F4CB}|\u{1F4CA}|\u2728|\u{1F4E3}|\uFF0B|\u26A0\uFE0F?|\u{1F4A1}|\u{1F3CB}\uFE0F?/gu;
+function noEmo(s){return String(s).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\uFE0F\u200D]/gu,"").replace(/ {2,}/g," ")}
+const fin=h=>noEmo(h.replace(ICR,m=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICP[ICM[m.codePointAt(0)]]}</svg>`));
+function brand(){return ""}
+const TIT={home:"Início",alunos:"Alunos",treinos:"Treinos",fb:"Feedback",ia:"IA",divulgar:"Divulgar"};
+function top(){return `<div class="row sp" style="position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);margin:-16px -16px 14px;padding:12px 16px;border-bottom:1px solid var(--bd)"><div class="row"><div style="width:30px;height:30px;flex:none">${MARK("#22c55e","#000")}</div><b style="letter-spacing:.1em">LUAN FORMA</b></div><span class="mut" style="text-transform:uppercase;letter-spacing:.12em;font-size:12px">${TIT[ui.tab]}</span></div>`}
+function anim(n,s){const m=S.media[n];if(!m)return animFig(n,s);const st=`width:${s}px;height:${s}px;flex:none;object-fit:cover;background:var(--ac)`;return m.startsWith("data:video")?`<video src="${m}" autoplay loop muted playsinline style="${st}"></video>`:`<img src="${m}" alt="Movimento: ${esc(n)}" style="${st}">`}
+function setMedia(n,f,cb){if(!f)return;if(f.size>1.5e6)return toast("Arquivo acima de 1,5 MB");const r=new FileReader();r.onload=()=>{S.media[n]=r.result;try{localStorage.setItem("fitpro",JSON.stringify(S))}catch(e){delete S.media[n];return toast("Sem espaço no aparelho")}cb?cb():render()};r.readAsDataURL(f)}
+function delMedia(n){delete S.media[n];save();render()}
+function exSheet(){return `<div class="row sp"><h1>Novo exercício</h1><button class="x" onclick="closeSheet()">Fechar</button></div><label>Nome</label><input id="exn"><label>Grupo</label><select id="exg">${Object.keys(LIB).map(g=>`<option>${g}</option>`).join("")}</select><label>GIF ou vídeo curto (opcional, até 1,5 MB)</label><input id="exf" type="file" accept="image/*,video/mp4,video/webm"><button class="btn" onclick="saveEx()">Salvar exercício</button>`}
+function saveEx(){const n=$("#exn").value.replace(/['"<>]/g,"").trim();if(!n)return toast("Informe o nome");if(MOV[n])return toast("Esse exercício já existe");const g=$("#exg").value,f=$("#exf").files[0];const done=()=>{S.custom.push({n,g});MOV[n]=GRPAT[g]||"cu";save();ui.sheet=ui.draft?"montar":null;render();toast("Exercício adicionado")};f?setMedia(n,f,done):done()}
+function modelChips(){return `<h2>Comece por um modelo</h2><div class="chips">${allMod().map((m,i)=>`<button class="chip" onclick="loadModelo(${i})">${esc(m.nome)}</button>`).join("")}</div>`}
+function useModelo(i){if(!S.alunos.length)return toast("Cadastre um aluno primeiro");const m=allMod()[i];ui.draft={aluno:S.alunos[0].id,nome:m.nome,itens:m.itens.map(e=>({...e}))};ui.sheet="montar";render()}
+function loadModelo(i){const m=allMod()[i];ui.draft.nome=m.nome;ui.draft.itens=m.itens.map(e=>({...e}));render()}
+function saveModelo(){const d=ui.draft;if(!d.itens.length)return toast("Adicione exercícios primeiro");S.modelos.push({nome:d.nome||"Modelo",itens:d.itens.map(e=>({...e}))});save();toast("Modelo salvo")}
+function treinosView(){const T=S.treinos,sub=ui.sub||"treinos";
+const seg=[["treinos","Meus treinos"],["modelos","Modelos"],["exercicios","Exercícios"]].map(x=>`<button class="chip ${sub===x[0]?"on":""}" style="flex:1" onclick="ui.sub='${x[0]}';render()">${x[1]}</button>`).join("");
+let b="";
+if(sub==="treinos")b=T.length?T.slice().reverse().map(t=>`<div class="card" onclick="ui.id='${t.id}';openSheet('treino')"><b>${esc(t.nome)}</b><p class="mut">${esc(nomeA(t.aluno))} • ${t.itens.length} exercícios</p></div>`).join(""):'<div class="card mut">Nenhum treino ainda. Toque em Novo treino ou escolha um modelo.</div>';
+if(sub==="modelos")b=allMod().map((m,i)=>`<div class="card"><div class="row sp"><div><b>${esc(m.nome)}</b><p class="mut">${m.itens.length} exercícios • ${i<MODELOS.length?"pronto":"seu"}</p></div><button class="btn sm" onclick="useModelo(${i})">Usar</button></div>${i>=MODELOS.length?`<button class="x" onclick="S.modelos.splice(${i-MODELOS.length},1);save();render()">Excluir</button>`:""}</div>`).join("");
+if(sub==="exercicios")b=`<button class="btn sec" onclick="openSheet('exNovo')">＋ Novo exercício</button>`+figSeg()+Object.keys(LIB).map(g=>`<h2>${g}</h2>`+libOf(g).map(n=>`<div class="card row">${anim(n,56)}<b style="flex:1">${esc(n)}</b>${S.media[n]?`<button class="x" onclick="delMedia('${n}')">Remover</button>`:`<label class="btn sec sm" style="margin:0;cursor:pointer">Enviar GIF<input type="file" accept="image/*,video/mp4,video/webm" hidden onchange="setMedia('${n}',this.files[0])"></label>`}</div>`).join("")).join("");
+return `<h1>Treinos</h1><div class="row" style="margin:10px 0">${seg}</div><button class="btn" onclick="${S.alunos.length?"startTreino()":"toast('Cadastre um aluno primeiro')"}">＋ Novo treino</button><div style="height:12px"></div>${b}`}
+function figSeg(){return `<p class="mut" style="margin:14px 0 6px">Figura nas animações</p><div class="row">${[["mix","Misto"],["m","Homem"],["f","Mulher"]].map(x=>`<button class="chip ${(S.fig||"mix")===x[0]?"on":""}" style="flex:1" onclick="S.fig='${x[0]}';save();render()">${x[1]}</button>`).join("")}</div>`}
+function animFig(n,s){const f=(S.fig==="m"||S.fig==="f")?S.fig:(n.length%2?"m":"f"),P=f==="f"?{sk:"#f1c27d",tp:"#22c55e",sh:"#f2f2f2",hr:"#3b2314"}:{sk:"#c68642",tp:"#f2f2f2",sh:"#22c55e",hr:"#1c1209"},W=[14,10,7,6,5],C=[P.tp,P.sh,P.sk,P.sk,P.sk],ls=()=>W.map((w,i)=>`<line class="l" stroke="${C[i]}" stroke-width="${w}" stroke-linecap="round"/>`).join("");
+return `<svg data-m="${movOf(n)}" viewBox="0 0 100 100" role="img" aria-label="Movimento: ${esc(n)}" style="width:${s}px;height:${s}px;flex:none;background:var(--ac)"><line x1="6" y1="93" x2="94" y2="93" stroke="var(--mut)" opacity=".4" stroke-width="2"/><g transform="translate(-4 0)" opacity=".65" style="filter:brightness(.6)">${ls()}</g><g>${ls()}<circle class="sh" r="4" fill="#eee"/><circle class="hd" r="6.5" fill="${P.sk}"/><path class="hr" d="M-6.5 -1a6.5 6.5 0 0113 0z" fill="${P.hr}"/>${f==="f"?`<circle class="pt" r="3.4" fill="${P.hr}"/>`:""}<circle class="wt" r="3.5" fill="#444" stroke="#bbb" stroke-width="1.5"/></g></svg>`}
+function tick(t){const k=RM?.5:(1-Math.cos(t/1000*2.6))/2;document.querySelectorAll("svg[data-m]").forEach(s=>{const p=PAT[s.dataset.m]||PAT.cu,q=p[0].map((a,i)=>a+(p[1][i]-a)*k),set=(e,o)=>{if(e)for(const a in o)e.setAttribute(a,o[a])};s.querySelectorAll("line.l").forEach((l,i)=>{const g=SEG[i%5];set(l,{x1:q[g[0]],y1:q[g[0]+1],x2:q[g[1]],y2:q[g[1]+1]})});set(s.querySelector(".hd"),{cx:q[0],cy:q[1]});set(s.querySelector(".hr"),{transform:`translate(${q[0]} ${q[1]})`});set(s.querySelector(".pt"),{cx:q[0]-7,cy:q[1]+1});set(s.querySelector(".sh"),{cx:q[8]+2,cy:q[9]});const w=s.querySelector(".wt");set(w,{cx:q[12],cy:q[13]});if(w)w.style.display=p[2]?"":"none"});requestAnimationFrame(tick)}
 S.fb=S.fb||[];
 const RPEL=["","Muito leve","Leve","Leve","Moderado","Moderado","Moderado","Intenso","Intenso","Muito intenso","Máximo"];
 let fd={aluno:"",rpe:0,dor:false,txt:""};
