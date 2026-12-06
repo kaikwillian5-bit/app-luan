@@ -1,222 +1,187 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR"><head><meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <title>Luan Forma – Treino personalizado</title><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--tx:#14181f;--mut:#667085;--pri:#15803d;--prt:#fff;--bd:#e4e7ec;--ac:#e8f7ee;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html,body{margin:0}
-:root:root:root{--bg:#050505;--card:#121212;--tx:#f2f2f2;--mut:#9a9a9a;--pri:#22c55e;--prt:#000;--bd:#242424;--ac:#0d2415;color-scheme:dark}button,input,select,textarea{font-family:inherit}div,button,a,input,select,textarea,svg{border-radius:6px!important}.panel{border-radius:10px 10px 0 0!important}.ic{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav .ic{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.45 "Chakra Petch",system-ui,-apple-system,"Segoe UI",sans-serif}
+
+:root{--bg:#f5f6f8;--card:#fff;--tx:#14181f;--mut:#667085;--pri:#15803d;--prt:#fff;--bd:#e4e7ec;--ac:#e8f7ee;color-scheme:light}
+
+*{box-sizing:border-box}html,body{margin:0}button,input,select,textarea{font-family:inherit}div,button,a,input,select,textarea,svg{border-radius:6px!important}.panel{border-radius:10px 10px 0 0!important}.ic{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav .ic{margin:0}body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--tx);font:16px/1.45 "Chakra Petch",system-ui,-apple-system,"Segoe UI",sans-serif}
+
 #app{max-width:480px;margin:0 auto;padding:16px 16px 96px}
+
 h1{font:700 22px/1.2 "Chakra Petch",system-ui,sans-serif;margin:4px 0 2px}h2{font-size:17px;margin:20px 0 8px}p{margin:0}
+
 .mut{color:var(--mut);font-size:14px}
+
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:10px}
+
 .row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}
+
 .btn{min-height:52px;border:0;border-radius:14px;background:var(--pri);color:var(--prt);font-size:16px;font-weight:600;padding:0 18px;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+
 .btn.sec{background:var(--ac);color:var(--pri)}.btn.sm{min-height:40px;width:auto;font-size:14px;padding:0 14px}
+
 .stat{flex:1;text-align:center}.stat b{font-size:28px;display:block}
+
 input,select,textarea{width:100%;min-height:48px;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font:inherit;background:var(--card);color:var(--tx);margin-bottom:10px}
+
 label{font-size:13px;color:var(--mut);display:block;margin:0 0 4px 2px}
+
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+
 .chip{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}
+
 .chip.on{background:var(--pri);color:var(--prt);border-color:var(--pri)}
+
 .av{width:44px;height:44px;border-radius:50%;background:var(--ac);color:var(--pri);display:grid;place-items:center;font-weight:700;flex:none}
+
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+
 nav div{display:flex;width:100%;max-width:480px}
+
 nav button{flex:1;min-height:60px;border:0;background:none;color:var(--mut);font:inherit;font-size:12px;cursor:pointer}
+
 nav button.on{color:var(--pri);font-weight:700}@media(max-width:420px){nav button{font-size:10.5px}}nav span{display:block;font-size:22px}
+
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+
 .panel{background:var(--bg);width:100%;max-width:480px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+
 .x{border:0;background:none;color:var(--mut);font-size:15px;min-height:44px;cursor:pointer}
+
 .ex{display:grid;grid-template-columns:1fr 56px 56px 60px;gap:6px;align-items:end;margin-bottom:8px}
+
 .ex input{margin:0;min-height:44px;padding:6px;text-align:center}.ex b{font-size:15px;grid-column:1/-1}
+
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;z-index:20;opacity:0;transition:.2s;pointer-events:none}
+
 #toast.on{opacity:1}
+
 pre{white-space:pre-wrap;font:inherit;margin:0}
+
 </style></head><body>
+
 <div id="app"></div><div id="toast"></div>
+
 <script>
+
 const LIB={Peito:["Supino reto","Supino inclinado","Crucifixo","Flexão de braço","Peck deck"],Costas:["Puxada frontal","Remada curvada","Remada baixa","Pulldown","Barra fixa"],Pernas:["Agachamento","Leg press","Cadeira extensora","Mesa flexora","Panturrilha em pé"],Ombros:["Desenvolvimento","Elevação lateral","Elevação frontal","Remada alta"],Braços:["Rosca direta","Rosca martelo","Tríceps corda","Tríceps testa"],Core:["Prancha","Abdominal","Elevação de pernas"],Cardio:["Esteira","Bicicleta","Corda","Escada"]};
+
 const TPL=[
+
 (p)=>`Vagas abertas para treino personalizado com ${p.nome||"seu personal"}!\n${p.esp||"Emagrecimento e hipertrofia"} em ${p.cidade||"sua cidade"}.\nAula experimental gratuita. Chama no WhatsApp: ${p.zap||"(seu número)"}`,
+
 (p)=>`Cansou de treinar sem ver resultado?\nUm treino feito para o seu objetivo muda tudo. Eu monto o seu e acompanho cada passo.\n${p.nome||"Personal"} • ${p.zap||"(seu número)"}`,
+
 (p)=>`Indique um amigo e ganhe uma sessão grátis!\nTreinar acompanhado é mais fácil. Fale comigo: ${p.zap||"(seu número)"} – ${p.nome||"Personal"}`];
-let S={alunos:[],treinos:[],perfil:{nome:"",esp:"",cidade:"",zap:""}};
-try{const r=localStorage.getItem("fitpro");if(r)S=JSON.parse(r)}catch(e){}
-const save=()=>{try{localStorage.setItem("fitpro",JSON.stringify(S))}catch(e){}};
-let ui={tab:"home",sheet:null,id:null,grp:"Peito",draft:null,tpl:0,q:""};
-const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
-const esc=s=>noEmo(String(s??"")).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ini=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
-function toast(m){const t=$("#toast");t.innerHTML=fin(m);t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)}
-const wa=(z,t)=>{let d=(z||"").replace(/\D/g,"");if(d&&d.length<=11)d="55"+d;return`https://wa.me/${d}?text=${encodeURIComponent(noEmo(t))}`};
-function copy(t){try{navigator.clipboard.writeText(noEmo(t)).then(()=>toast("Copiado!"),()=>toast("Selecione e copie o texto"))}catch(e){toast("Selecione e copie o texto")}}
-function txt(t){const a=S.alunos.find(x=>x.id===t.aluno);return`${t.nome} – ${a?a.nome:""}\n\n`+t.itens.map((e,i)=>`${i+1}. ${e.n}: ${e.s}x${e.r} (descanso ${e.d}s)`).join("\n")+`\n\nQualquer dúvida, me chame!\n— Luan Forma`}
-function go(t){ui.tab=t;ui.sheet=null;render()}
-function render(){
-const A=S.alunos,T=S.treinos;let v="";
-if(ui.tab==="home"){
-const sem=!S.perfil.nome||!S.perfil.zap;
-v=`${brand()}<h1>Olá${S.perfil.nome?", "+esc(S.perfil.nome.split(" ")[0]):""}</h1><p class="mut">O que você quer fazer agora?</p>
-<div class="row" style="margin:16px 0"><div class="card stat"><b>${A.length}</b><span class="mut">alunos</span></div><div class="card stat"><b>${T.length}</b><span class="mut">treinos</span></div></div>
-<button class="btn" onclick="openSheet('novoAluno')">[[plus]] Cadastrar aluno</button>
-<div style="height:10px"></div>
-<button class="btn sec" onclick="${A.length?"startTreino()":"toast('Cadastre um aluno primeiro')"}">[[list]] Prescrever treino</button>
-<div style="height:10px"></div>
-<button class="btn sec" onclick="go('ia')">[[spark]] Gerar treino com IA</button>
-<div style="height:10px"></div>
-<button class="btn sec" onclick="go('divulgar')">[[mega]] Divulgar meu trabalho</button>
-${sem?`<div class="card" style="margin-top:16px"><b>Falta pouco!</b><p class="mut">Complete seu perfil em “Divulgar” para gerar posts prontos.</p></div>`:""}`}
-if(ui.tab==="alunos"){
-v=`<div class="row sp"><h1>Alunos</h1><button class="btn sm" onclick="openSheet('novoAluno')">[[plus]] Novo</button></div>
-<input id="q" placeholder="Buscar aluno…" value="${esc(ui.q)}" oninput="ui.q=this.value;$('#lista').innerHTML=lista()"><div id="lista">${lista()}</div>`}
-if(ui.tab==="treinos"){
-v=`<div class="row sp"><h1>Treinos</h1><button class="btn sm" onclick="${A.length?"startTreino()":"toast('Cadastre um aluno primeiro')"}">[[plus]] Novo</button></div>`+(T.length?T.slice().reverse().map(t=>{const a=A.find(x=>x.id===t.aluno);return`<div class="card" onclick="ui.id='${t.id}';openSheet('treino')"><b>${esc(t.nome)}</b><p class="mut">${esc(a?a.nome:"—")} • ${t.itens.length} exercícios</p></div>`}).join(""):`<div class="card mut">Nenhum treino ainda. Toque em “Novo” para prescrever o primeiro.</div>`)}
-if(ui.tab==="divulgar"){
-const p=S.perfil,post=TPL[ui.tpl](p);
-v=`<h1>Divulgar</h1><p class="mut">Preencha uma vez e gere posts prontos.</p><div style="height:12px"></div>
-<label>Seu nome</label><input value="${esc(p.nome)}" oninput="S.perfil.nome=this.value;save()" onchange="render()">
-<label>WhatsApp</label><input inputmode="tel" placeholder="(42) 99999-9999" value="${esc(p.zap)}" oninput="S.perfil.zap=this.value;save()" onchange="render()">
-<label>Especialidade</label><input placeholder="Ex.: emagrecimento, hipertrofia" value="${esc(p.esp)}" oninput="S.perfil.esp=this.value;save()" onchange="render()">
-<label>Cidade</label><input value="${esc(p.cidade)}" oninput="S.perfil.cidade=this.value;save()" onchange="render()">
-<h2>Escolha um modelo</h2><div class="chips">${["Vagas abertas","Resultado","Indicação"].map((n,i)=>`<button class="chip ${ui.tpl===i?"on":""}" onclick="ui.tpl=${i};render()">${n}</button>`).join("")}</div>
-<div class="card"><pre>${esc(post)}</pre></div>
-<div class="row"><button class="btn sec" onclick="copy(TPL[ui.tpl](S.perfil))">Copiar</button><a class="btn" target="_blank" rel="noopener" href="${wa("",post)}">Enviar no WhatsApp</a></div>`}
-if(ui.tab==="ia")v=iaView();if(ui.tab==="fb")v=fbView();if(ui.tab==="treinos")v=treinosView();let sh="";
-if(ui.sheet==="novoAluno")sh=`<div class="row sp"><h1>Novo aluno</h1><button class="x" onclick="closeSheet()">Fechar</button></div>
-<label>Nome</label><input id="n"><label>WhatsApp</label><input id="z" inputmode="tel">
-<label>Objetivo</label><select id="o"><option>Emagrecer</option><option>Ganhar massa</option><option>Condicionamento</option><option>Saúde / reabilitação</option></select>
-<label>Nível</label><select id="l"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select>
-<label>Observações (lesões, restrições)</label><textarea id="ob" rows="2"></textarea>
-<button class="btn" onclick="addAluno()">Salvar aluno</button>`;
-if(ui.sheet==="aluno"){const a=A.find(x=>x.id===ui.id),ts=T.filter(t=>t.aluno===a.id);
-sh=`<div class="row sp"><h1>${esc(a.nome)}</h1><button class="x" onclick="closeSheet()">Fechar</button></div>
-<p class="mut">${esc(a.obj)} • ${esc(a.niv)}${a.ob?"<br>[[alert]] "+esc(a.ob):""}</p><div style="height:14px"></div>
-<button class="btn" onclick="startTreino('${a.id}')">[[list]] Prescrever treino</button><div style="height:10px"></div>
-${a.zap?`<a class="btn sec" target="_blank" rel="noopener" href="${wa(a.zap,"Olá "+a.nome.split(" ")[0]+"! ")}">Chamar no WhatsApp</a>`:""}
-<h2>Treinos (${ts.length})</h2>${ts.map(t=>`<div class="card" onclick="ui.id='${t.id}';openSheet('treino')"><b>${esc(t.nome)}</b><p class="mut">${t.itens.length} exercícios</p></div>`).join("")||'<p class="mut">Nenhum treino ainda.</p>'}
-<div style="height:10px"></div><button class="x" onclick="delAluno('${a.id}')">Excluir aluno</button>`}
-if(ui.sheet==="treino"){const t=T.find(x=>x.id===ui.id),a=A.find(x=>x.id===t.aluno);
-sh=`<div class="row sp"><h1>${esc(t.nome)}</h1><button class="x" onclick="closeSheet()">Fechar</button></div><p class="mut">${esc(a?a.nome:"")}</p><div style="height:10px"></div>
-<div class="card"><pre>${esc(txt(t))}</pre></div><div class="chips" style="gap:12px">${t.itens.map(e=>`<div style="flex:none;width:84px">${anim(e.n,84)}<p class="mut" style="font-size:11px">${esc(e.n)}</p></div>`).join("")}</div>
-<div class="row"><button class="btn sec" onclick="copy(txt(S.treinos.find(x=>x.id==='${t.id}')))">Copiar</button><a class="btn" target="_blank" rel="noopener" href="${wa(a&&a.zap,txt(t))}">Enviar ao aluno</a></div>
-<div style="height:10px"></div><button class="x" onclick="S.treinos=S.treinos.filter(x=>x.id!=='${t.id}');save();closeSheet()">Excluir treino</button>`}
-if(ui.sheet==="fbNovo")sh=fbSheet();if(ui.sheet==="exNovo")sh=exSheet();if(ui.sheet==="montar"){const d=ui.draft;
-sh=`<div class="row sp"><h1>Novo treino</h1><button class="x" onclick="closeSheet()">Fechar</button></div>
-<label>Aluno</label><select onchange="ui.draft.aluno=this.value">${A.map(a=>`<option value="${a.id}" ${a.id===d.aluno?"selected":""}>${esc(a.nome)}</option>`).join("")}</select>
-<label>Nome do treino</label><input value="${esc(d.nome)}" oninput="ui.draft.nome=this.value">
-${modelChips()}<h2>1. Toque para adicionar</h2><div class="chips">${Object.keys(LIB).map(g=>`<button class="chip ${ui.grp===g?"on":""}" onclick="ui.grp='${g}';render()">${g}</button>`).join("")}</div>
-<div class="chips" style="flex-wrap:wrap;overflow:visible">${libOf(ui.grp).map(e=>`<button class="chip" onclick="addEx('${e}')">[[plus]] ${e}</button>`).join("")}<button class="chip" onclick="openSheet('exNovo')">Novo exercício</button></div>
-<h2>2. Ajuste séries e repetições</h2>${d.itens.length?d.itens.map((e,i)=>`<div class="ex"><b style="display:flex;align-items:center;gap:10px">${anim(e.n,56)}<span style="flex:1">${esc(e.n)}</span><button class="x" style="min-height:24px" onclick="ui.draft.itens.splice(${i},1);render()">remover</button></b>
-<span class="mut">Séries</span><span class="mut">Reps</span><span class="mut">Desc. s</span>
-<span></span><input inputmode="numeric" value="${e.s}" oninput="ui.draft.itens[${i}].s=this.value"><input inputmode="numeric" value="${e.r}" oninput="ui.draft.itens[${i}].r=this.value"><input inputmode="numeric" value="${e.d}" oninput="ui.draft.itens[${i}].d=this.value"></div>`).join(""):'<p class="mut">Nenhum exercício ainda.</p>'}
-<div style="height:14px"></div><button class="btn" onclick="saveTreino()">Salvar treino</button><div style="height:10px"></div><button class="btn sec" onclick="saveModelo()">Salvar como modelo</button>`}
-const nav=[["home","[[home]]","Início"],["alunos","[[users]]","Alunos"],["treinos","[[list]]","Treinos"],["fb","[[chart]]","Feedback"],["ia","[[spark]]","IA"]];
-const ae=document.activeElement&&document.activeElement.id;
-$("#app").innerHTML=fin(top()+v+`<nav><div>${nav.map(n=>`<button class="${ui.tab===n[0]?"on":""}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join("")}</div></nav>`+(sh?`<div class="ov" onclick="if(event.target===this)closeSheet()"><div class="panel">${sh}</div></div>`:""))}
-function lista(){const q=ui.q.toLowerCase(),L=S.alunos.filter(a=>a.nome.toLowerCase().includes(q));
-return L.length?L.map(a=>`<div class="card row" onclick="ui.id='${a.id}';openSheet('aluno')"><div class="av">${esc(ini(a.nome))}</div><div><b>${esc(a.nome)}</b><p class="mut">${esc(a.obj)} • ${S.treinos.filter(t=>t.aluno===a.id).length} treinos</p></div></div>`).join(""):`<div class="card mut">Nenhum aluno encontrado. Toque em “[[plus]] Novo” para cadastrar.</div>`}
-function openSheet(s){ui.sheet=s;render()}
-function closeSheet(){ui.sheet=null;render()}
-function addAluno(){const n=$("#n").value.trim();if(!n)return toast("Informe o nome");
-S.alunos.push({id:uid(),nome:n,zap:$("#z").value,obj:$("#o").value,niv:$("#l").value,ob:$("#ob").value});save();ui.sheet=null;ui.tab="alunos";render();toast("Aluno cadastrado [[check]]")}
-function delAluno(id){S.alunos=S.alunos.filter(a=>a.id!==id);S.treinos=S.treinos.filter(t=>t.aluno!==id);save();closeSheet()}
-function startTreino(id){ui.draft={aluno:id||S.alunos[0].id,nome:"Treino A",itens:[]};ui.sheet="montar";render()}
-function addEx(n){ui.draft.itens.push({n,s:3,r:12,d:60});render()}
-function saveTreino(){const d=ui.draft;if(!d.itens.length)return toast("Adicione ao menos 1 exercício");
-const t={id:uid(),aluno:d.aluno,nome:d.nome||"Treino",itens:d.itens};S.treinos.push(t);save();ui.id=t.id;ui.sheet="treino";render();toast("Treino salvo [[check]]")}
-const IAEX=["Hipertrofia, 4x por semana, iniciante, academia completa","Emagrecimento em casa só com halteres, 3x por semana","Treino A/B de pernas e glúteos, 45 minutos"];
-let ia={busy:false,out:null,err:"",prompt:"",aluno:""};
-function iaView(){
-const A=S.alunos;
-return `<h1>IA [[spark]]</h1><p class="mut">Descreva o que precisa e a IA monta a prescrição.</p><div style="height:12px"></div>
-<label>Aluno (opcional: usa objetivo, nível e restrições)</label><select onchange="ia.aluno=this.value;render()"><option value="">Sem aluno</option>${A.map(a=>`<option value="${a.id}" ${a.id===ia.aluno?"selected":""}>${esc(a.nome)}</option>`).join("")}</select>
-${iaNote()}<label>Objetivo</label><select onchange="ia.obj=this.value">${["Hipertrofia","Emagrecimento","Força","Condicionamento"].map(o=>`<option ${o===ia.obj?"selected":""}>${o}</option>`).join("")}</select><div class="row"><div style="flex:1"><label>Dias por semana</label><select onchange="ia.dias=this.value">${[2,3,4,5].map(o=>`<option ${String(o)===ia.dias?"selected":""}>${o}</option>`).join("")}</select></div><div style="flex:1"><label>Local</label><select onchange="ia.local=this.value">${["Academia","Casa","Ao ar livre"].map(o=>`<option ${o===ia.local?"selected":""}>${o}</option>`).join("")}</select></div></div><label>Detalhes (opcional)</label><textarea rows="4" placeholder="Ex.: treino de costas e bíceps, 50 minutos, nível intermediário" oninput="ia.prompt=this.value">${esc(ia.prompt)}</textarea>
-<div class="chips">${IAEX.map((e,i)=>`<button class="chip" onclick="ia.prompt=IAEX[${i}];render()">${esc(e.split(",")[0])}</button>`).join("")}</div>
-<button class="btn" ${ia.busy?"disabled":""} onclick="gerarIA()">${ia.busy?"Gerando…":"[[spark]] Gerar treino"}</button>
-${ia.err?`<p class="mut" style="margin-top:12px">${esc(ia.err)}</p>`:""}
-${(ia.out||[]).map((t,i)=>`<div class="card" style="margin-top:12px"><b>${esc(t.nome)}</b>${t.itens.map(e=>`<div class="row" style="margin:8px 0">${anim(e.n,48)}<p class="mut">${esc(e.n)} — ${esc(e.s)}x${esc(e.r)} • ${esc(e.d)}s</p></div>`).join("")}${t.nota?`<p style="margin:8px 0;font-size:14px">[[bulb]] ${esc(t.nota)}</p>`:""}<button class="btn ${t.saved?"sec":""}" ${t.saved?"disabled":""} onclick="saveIA(${i})">${t.saved?"Salvo [[check]]":"Salvar para o aluno"}</button></div>`).join("")}`}
-async function gerarIA(){
-const p=(ia.prompt.trim()+" Objetivo: "+ia.obj+"; "+ia.dias+" dias por semana; local: "+ia.local+".").trim();
-let sm=null;try{sm=window.claude?await claude.use("sample"):null}catch(e){}
-if(!sm){ia.err="A IA só funciona na página publicada, aberta no Claude.";return render()}
-ia.busy=true;ia.err="";ia.out=null;render();
-const a=S.alunos.find(x=>x.id===ia.aluno);
-const ctx=a?`Aluno: ${a.nome}; objetivo: ${a.obj}; nível: ${a.niv}; observações: ${a.ob||"nenhuma"}.`:"";
+
+const DEFAULT_STATE={alunos:[],treinos:[],perfil:{nome:"",esp:"",cidade:"",zap:""},modelos:[],custom:[],media:{},fb:[]};
+
+let S={...DEFAULT_STATE};
+
 try{
-const r=await sm.json(`Você é assistente de um personal trainer. Monte a prescrição pedida. Responda SOMENTE com JSON no formato {"treinos":[{"nome":"Treino A","nota":"dica curta","itens":[{"n":"Agachamento","s":3,"r":"12","d":60}]}]}. Use de 5 a 8 exercícios por treino, use SOMENTE nomes desta lista: ${Object.keys(MOV).join(", ")}. Gere um treino por dia de treino (máximo 4). r pode ser faixa como "8-12", d em segundos. Respeite lesões e restrições. Pedido do personal: ${p}\n${ctx}\n${fbCtx(a)}`);
-ia.out=(r.treinos||[]).map(t=>({nome:String(t.nome||"Treino"),nota:t.nota?String(t.nota):"",itens:(t.itens||[]).map(e=>({n:String(e.n),s:+e.s||3,r:String(e.r||"12"),d:+e.d||60}))})).filter(t=>t.itens.length);
-if(!ia.out.length)ia.err="A IA não retornou um treino. Tente detalhar mais."
-}catch(e){ia.err=e&&e.code==="not_granted"?"Permissão negada para usar a IA.":"Não foi possível gerar agora. Tente de novo."}
-ia.busy=false;render()}
-function saveIA(i){
-if(!ia.aluno)return toast("Escolha um aluno acima");
-const t=ia.out[i];S.treinos.push({id:uid(),aluno:ia.aluno,nome:t.nome,itens:t.itens});save();t.saved=true;render();toast("Treino salvo [[check]]")}
-const MARK=(b,f)=>`<svg viewBox="0 0 120 120" aria-hidden="true" style="display:block;width:100%;height:100%"><rect width="120" height="120" rx="28" fill="${b}"/><rect x="34" y="24" width="16" height="66" rx="8" fill="${f}"/><rect x="34" y="74" width="46" height="16" rx="8" fill="${f}"/><circle cx="92" cy="82" r="13" fill="none" stroke="${f}" stroke-width="7"/></svg>`;
-Object.assign(ia,{obj:"Hipertrofia",dias:"3",local:"Academia"});
-const RAW={Peito:"Supino reto=pu,Supino inclinado=pu,Supino com halteres=pu,Flexão de braço=pu,Crucifixo=lr,Crossover=lr,Peck deck=lr,Paralelas=pu",Costas:"Puxada frontal=pl,Pulldown=pl,Barra fixa=pl,Remada curvada=rw,Remada baixa=rw,Remada unilateral=rw,Levantamento terra=dl,Hiperextensão=dl",Pernas:"Agachamento=sq,Agachamento búlgaro=lu,Afundo=lu,Leg press=sq,Cadeira extensora=lg,Mesa flexora=lg,Stiff=dl,Elevação pélvica=cr,Cadeira abdutora=lg,Panturrilha em pé=cf,Panturrilha sentado=cf",Ombros:"Desenvolvimento=pr,Desenvolvimento Arnold=pr,Elevação lateral=lr,Elevação frontal=lr,Remada alta=cu,Face pull=rw,Encolhimento=cf",Braços:"Rosca direta=cu,Rosca martelo=cu,Rosca alternada=cu,Rosca concentrada=cu,Tríceps corda=tr,Tríceps testa=tr,Tríceps francês=tr,Mergulho no banco=pu",Core:"Prancha=pk,Prancha lateral=pk,Abdominal=cr,Abdominal infra=cr,Elevação de pernas=cr,Russian twist=cr",Cardio:"Esteira=ca,Bicicleta=ca,Corda=ca,Escada=ca,Burpee=ca,Polichinelo=ca"};
-const MOV={};Object.keys(RAW).forEach(g=>{LIB[g]=RAW[g].split(",").map(s=>{const[n,c]=s.split("=");MOV[n]=c;return n})});
-const PAT={sq:[[50,20,50,30,50,55,52,73,50,92,56,38,52,30],[38,28,40,38,30,62,55,62,50,92,46,44,41,37],1],dl:[[50,20,50,30,50,55,51,73,50,92,52,45,53,58],[77,45,68,48,40,55,46,73,50,92,68,62,66,78],1],pu:[[66,58,58,62,40,72,26,80,12,88,58,76,58,88],[66,78,58,80,40,82,26,86,12,88,64,85,58,88],0],pr:[[50,20,50,30,50,55,50,73,50,92,57,38,54,28],[50,20,50,30,50,55,50,73,50,92,53,20,52,6],1],pl:[[40,40,40,50,40,78,60,72,62,92,48,30,52,12],[40,40,40,50,40,78,60,72,62,92,34,60,48,46],1],rw:[[77,45,68,48,40,55,46,73,50,92,68,62,67,78],[77,45,68,48,40,55,46,73,50,92,56,52,62,62],1],cu:[[50,20,50,30,50,55,50,73,50,92,50,43,54,56],[50,20,50,30,50,55,50,73,50,92,50,43,60,33],1],lr:[[50,20,50,30,50,55,50,73,50,92,50,43,52,56],[50,20,50,30,50,55,50,73,50,92,62,36,74,34],1],cr:[[70,87,62,89,42,89,32,76,22,91,58,82,66,80],[58,68,54,74,42,89,32,76,22,91,50,70,58,66],0],pk:[[68,72,60,76,42,82,28,86,14,90,62,88,72,88],[68,70,60,74,42,80,28,85,14,90,62,88,72,88],0],ca:[[54,20,52,30,50,55,62,62,52,76,60,44,68,38],[54,22,52,32,50,53,40,64,30,78,42,44,36,52],0],lg:[[32,35,32,45,35,70,55,72,55,90,40,60,46,68],[32,35,32,45,35,70,55,72,80,72,40,60,46,68],0],tr:[[50,20,50,30,50,55,50,73,50,92,53,18,46,28],[50,20,50,30,50,55,50,73,50,92,53,18,53,3],1],cf:[[50,20,50,30,50,55,50,73,50,92,50,43,50,55],[50,15,50,25,50,50,50,69,50,92,50,38,50,50],0],lu:[[50,20,50,30,50,55,50,73,50,92,50,43,50,55],[48,35,48,45,48,68,62,74,62,92,48,55,48,66],0]};
-function movOf(n){if(MOV[n])return MOV[n];const l=n.toLowerCase(),k=Object.keys(MOV).find(x=>l.includes(x.toLowerCase())||x.toLowerCase().includes(l));return k?MOV[k]:"cu"}
-const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,SEG=[[2,4],[4,6],[6,8],[2,10],[10,12]];
-requestAnimationFrame(tick);
-S.modelos=S.modelos||[];S.custom=S.custom||[];S.media=S.media||{};
-const GRPAT={Peito:"pu",Costas:"rw",Pernas:"sq",Ombros:"pr","Braços":"cu",Core:"cr",Cardio:"ca"};
-S.custom.forEach(c=>{MOV[c.n]=GRPAT[c.g]||"cu"});
-const MODELOS=[["Full body iniciante","Agachamento:3:12:60,Supino reto:3:12:60,Remada baixa:3:12:60,Desenvolvimento:3:12:60,Prancha:3:30s:45"],["Peito e tríceps","Supino reto:4:10:75,Supino inclinado:3:10:75,Crucifixo:3:12:60,Tríceps corda:3:12:60,Tríceps testa:3:10:60"],["Costas e bíceps","Puxada frontal:4:10:75,Remada curvada:3:10:75,Remada unilateral:3:12:60,Rosca direta:3:12:60,Rosca martelo:3:12:60"],["Pernas e glúteos","Agachamento:4:10:90,Leg press:3:12:75,Afundo:3:12:60,Stiff:3:10:75,Elevação pélvica:3:12:60,Panturrilha em pé:4:15:45"],["Ombros e core","Desenvolvimento:4:10:75,Elevação lateral:3:12:45,Elevação frontal:3:12:45,Abdominal:3:15:45,Prancha:3:40s:45"],["Cardio e queima","Esteira:1:20 min:0,Burpee:4:12:30,Corda:4:60s:30,Polichinelo:3:30:30"]].map(m=>({nome:m[0],itens:m[1].split(",").map(s=>{const p=s.split(":");return{n:p[0],s:+p[1],r:p[2],d:+p[3]}})}));
-const libOf=g=>LIB[g].concat(S.custom.filter(c=>c.g===g).map(c=>c.n));
-const allMod=()=>MODELOS.concat(S.modelos);
-const ICP={check:'<path d="M5 13l4 4L19 7"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"/><path d="M16 5a3.5 3.5 0 010 7M18 14c2 .7 3.2 2.6 3.5 6"/>',list:'<rect x="5" y="3" width="14" height="18"/><path d="M9 8h6M9 12h6M9 16h4"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',mega:'<path d="M3 10v4h4l8 5V5L7 10z"/><path d="M18 9a4 4 0 010 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 00-4-10z"/>',dumb:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>'};
-const ICR=/\[\[(\w+)\]\]/g;
-function noEmo(s){return String(s).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\uFE0F\u200D]/gu,"").replace(/ {2,}/g," ")}
-const fin=h=>noEmo(h.replace(ICR,(m,k)=>ICP[k]?`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICP[k]}</svg>`:""));
-function brand(){return ""}
-const TIT={home:"Início",alunos:"Alunos",treinos:"Treinos",fb:"Feedback",ia:"IA",divulgar:"Divulgar"};
-function top(){return `<div class="row sp" style="position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);margin:-16px -16px 14px;padding:12px 16px;border-bottom:1px solid var(--bd)"><div class="row"><div style="width:30px;height:30px;flex:none">${MARK("#22c55e","#000")}</div><b style="letter-spacing:.1em">LUAN FORMA</b></div><span class="mut" style="text-transform:uppercase;letter-spacing:.12em;font-size:12px">${TIT[ui.tab]}</span></div>`}
-function anim(n,s){const m=S.media[n];if(!m)return animFig(n,s);const st=`width:${s}px;height:${s}px;flex:none;object-fit:cover;background:var(--ac)`;return m.startsWith("data:video")?`<video src="${m}" autoplay loop muted playsinline style="${st}"></video>`:`<img src="${m}" alt="Movimento: ${esc(n)}" style="${st}">`}
-function setMedia(n,f,cb){if(!f)return;if(f.size>1.5e6)return toast("Arquivo acima de 1,5 MB");const r=new FileReader();r.onload=()=>{S.media[n]=r.result;try{localStorage.setItem("fitpro",JSON.stringify(S))}catch(e){delete S.media[n];return toast("Sem espaço no aparelho")}cb?cb():render()};r.readAsDataURL(f)}
-function delMedia(n){delete S.media[n];save();render()}
-function exSheet(){return `<div class="row sp"><h1>Novo exercício</h1><button class="x" onclick="closeSheet()">Fechar</button></div><label>Nome</label><input id="exn"><label>Grupo</label><select id="exg">${Object.keys(LIB).map(g=>`<option>${g}</option>`).join("")}</select><label>GIF ou vídeo curto (opcional, até 1,5 MB)</label><input id="exf" type="file" accept="image/*,video/mp4,video/webm"><button class="btn" onclick="saveEx()">Salvar exercício</button>`}
-function saveEx(){const n=$("#exn").value.replace(/['"<>]/g,"").trim();if(!n)return toast("Informe o nome");if(MOV[n])return toast("Esse exercício já existe");const g=$("#exg").value,f=$("#exf").files[0];const done=()=>{S.custom.push({n,g});MOV[n]=GRPAT[g]||"cu";save();ui.sheet=ui.draft?"montar":null;render();toast("Exercício adicionado")};f?setMedia(n,f,done):done()}
-function modelChips(){return `<h2>Comece por um modelo</h2><div class="chips">${allMod().map((m,i)=>`<button class="chip" onclick="loadModelo(${i})">${esc(m.nome)}</button>`).join("")}</div>`}
-function useModelo(i){if(!S.alunos.length)return toast("Cadastre um aluno primeiro");const m=allMod()[i];ui.draft={aluno:S.alunos[0].id,nome:m.nome,itens:m.itens.map(e=>({...e}))};ui.sheet="montar";render()}
-function loadModelo(i){const m=allMod()[i];ui.draft.nome=m.nome;ui.draft.itens=m.itens.map(e=>({...e}));render()}
-function saveModelo(){const d=ui.draft;if(!d.itens.length)return toast("Adicione exercícios primeiro");S.modelos.push({nome:d.nome||"Modelo",itens:d.itens.map(e=>({...e}))});save();toast("Modelo salvo")}
-function treinosView(){const T=S.treinos,sub=ui.sub||"treinos";
-const seg=[["treinos","Meus treinos"],["modelos","Modelos"],["exercicios","Exercícios"]].map(x=>`<button class="chip ${sub===x[0]?"on":""}" style="flex:1" onclick="ui.sub='${x[0]}';render()">${x[1]}</button>`).join("");
-let b="";
-if(sub==="treinos")b=T.length?T.slice().reverse().map(t=>`<div class="card" onclick="ui.id='${t.id}';openSheet('treino')"><b>${esc(t.nome)}</b><p class="mut">${esc(nomeA(t.aluno))} • ${t.itens.length} exercícios</p></div>`).join(""):'<div class="card mut">Nenhum treino ainda. Toque em Novo treino ou escolha um modelo.</div>';
-if(sub==="modelos")b=allMod().map((m,i)=>`<div class="card"><div class="row sp"><div><b>${esc(m.nome)}</b><p class="mut">${m.itens.length} exercícios • ${i<MODELOS.length?"pronto":"seu"}</p></div><button class="btn sm" onclick="useModelo(${i})">Usar</button></div>${i>=MODELOS.length?`<button class="x" onclick="S.modelos.splice(${i-MODELOS.length},1);save();render()">Excluir</button>`:""}</div>`).join("");
-if(sub==="exercicios")b=`<button class="btn sec" onclick="openSheet('exNovo')">[[plus]] Novo exercício</button>`+figSeg()+Object.keys(LIB).map(g=>`<h2>${g}</h2>`+libOf(g).map(n=>`<div class="card row">${anim(n,56)}<b style="flex:1">${esc(n)}</b>${S.media[n]?`<button class="x" onclick="delMedia('${n}')">Remover</button>`:`<label class="btn sec sm" style="margin:0;cursor:pointer">Enviar GIF<input type="file" accept="image/*,video/mp4,video/webm" hidden onchange="setMedia('${n}',this.files[0])"></label>`}</div>`).join("")).join("");
-return `<h1>Treinos</h1><div class="row" style="margin:10px 0">${seg}</div><button class="btn" onclick="${S.alunos.length?"startTreino()":"toast('Cadastre um aluno primeiro')"}">[[plus]] Novo treino</button><div style="height:12px"></div>${b}`}
-function figSeg(){return `<p class="mut" style="margin:14px 0 6px">Figura nas animações</p><div class="row">${[["mix","Misto"],["m","Homem"],["f","Mulher"]].map(x=>`<button class="chip ${(S.fig||"mix")===x[0]?"on":""}" style="flex:1" onclick="S.fig='${x[0]}';save();render()">${x[1]}</button>`).join("")}</div>`}
-function animFig(n,s){const f=(S.fig==="m"||S.fig==="f")?S.fig:(n.length%2?"m":"f"),P=f==="f"?{sk:"#f1c27d",tp:"#22c55e",sh:"#f2f2f2",hr:"#3b2314"}:{sk:"#c68642",tp:"#f2f2f2",sh:"#22c55e",hr:"#1c1209"},W=[14,10,7,6,5],C=[P.tp,P.sh,P.sk,P.sk,P.sk],ls=()=>W.map((w,i)=>`<line class="l" stroke="${C[i]}" stroke-width="${w}" stroke-linecap="round"/>`).join("");
-return `<svg data-m="${movOf(n)}" viewBox="0 0 100 100" role="img" aria-label="Movimento: ${esc(n)}" style="width:${s}px;height:${s}px;flex:none;background:var(--ac)"><line x1="6" y1="93" x2="94" y2="93" stroke="var(--mut)" opacity=".4" stroke-width="2"/><g transform="translate(-4 0)" opacity=".65" style="filter:brightness(.6)">${ls()}</g><g>${ls()}<circle class="sh" r="4" fill="#eee"/><circle class="hd" r="6.5" fill="${P.sk}"/><path class="hr" d="M-6.5 -1a6.5 6.5 0 0113 0z" fill="${P.hr}"/>${f==="f"?`<circle class="pt" r="3.4" fill="${P.hr}"/>`:""}<circle class="wt" r="3.5" fill="#444" stroke="#bbb" stroke-width="1.5"/></g></svg>`}
-function tick(t){const k=RM?.5:(1-Math.cos(t/1000*2.6))/2;document.querySelectorAll("svg[data-m]").forEach(s=>{const p=PAT[s.dataset.m]||PAT.cu,q=p[0].map((a,i)=>a+(p[1][i]-a)*k),set=(e,o)=>{if(e)for(const a in o)e.setAttribute(a,o[a])};s.querySelectorAll("line.l").forEach((l,i)=>{const g=SEG[i%5];set(l,{x1:q[g[0]],y1:q[g[0]+1],x2:q[g[1]],y2:q[g[1]+1]})});set(s.querySelector(".hd"),{cx:q[0],cy:q[1]});set(s.querySelector(".hr"),{transform:`translate(${q[0]} ${q[1]})`});set(s.querySelector(".pt"),{cx:q[0]-7,cy:q[1]+1});set(s.querySelector(".sh"),{cx:q[8]+2,cy:q[9]});const w=s.querySelector(".wt");set(w,{cx:q[12],cy:q[13]});if(w)w.style.display=p[2]?"":"none"});requestAnimationFrame(tick)}
-S.fb=S.fb||[];
-const RPEL=["","Muito leve","Leve","Leve","Moderado","Moderado","Moderado","Intenso","Intenso","Muito intenso","Máximo"];
-let fd={aluno:"",rpe:0,dor:false,txt:""};
-const nomeA=id=>(S.alunos.find(a=>a.id===id)||{nome:"—"}).nome;
-const fmt=n=>n.toFixed(1).replace(".",",");
-function fbList(id){return S.fb.filter(f=>f.aluno===id).sort((a,b)=>a.data<b.data?-1:1)}
-function fbStat(id){const L=fbList(id).slice(-3);if(!L.length)return null;return{m:L.reduce((s,f)=>s+f.rpe,0)/L.length,n:L.length,dor:L.some(f=>f.dor)}}
-function sug(s){return s.dor?"Houve dor: revisar os exercícios":s.m<=4?"Leve demais: pode aumentar a carga":s.m>=8?"Muito pesado: reduzir volume ou carga":"Intensidade na medida"}
-function fbCtx(a){if(!a)return"";const L=fbList(a.id).slice(-5);if(!L.length)return"Ainda não há feedback deste aluno.";const s=fbStat(a.id);
-return `Feedback real do aluno (use para calibrar carga e volume): RPE médio dos últimos ${s.n} treinos = ${fmt(s.m)}/10 (escala 1-10: até 4 aumente a progressão, 5 a 7 mantenha, 8 ou mais reduza volume ou carga). Dor ou desconforto relatado: ${s.dor?"SIM, evite exercícios que possam agravar":"não"}. Comentários recentes: ${L.map(f=>f.txt).filter(Boolean).join(" | ")||"nenhum"}.`}
-function iaNote(){if(!ia.aluno)return"";const s=fbStat(ia.aluno);return `<p class="mut" style="margin:0 0 10px">${s?`[[chart]] Usando feedback: RPE médio ${fmt(s.m)}/10 (${s.n} treinos)${s.dor?" • com relato de dor":""}`:"Sem feedback desse aluno ainda. Registre na aba Feedback para a IA ajustar."}</p>`}
-function fbView(){const A=S.alunos,F=S.fb.slice().sort((a,b)=>a.data<b.data?1:-1);
-return `<div class="row sp"><h1>Feedback</h1><button class="btn sm" onclick="${A.length?"startFb()":"toast('Cadastre um aluno primeiro')"}">[[plus]] Registrar</button></div><p class="mut">Esforço percebido (RPE) de cada aluno.</p><div style="height:12px"></div>
-${A.map(a=>{const s=fbStat(a.id);return `<div class="card"><div class="row sp"><b>${esc(a.nome)}</b><span class="mut">${s?`RPE ${fmt(s.m)}/10`:"sem dados"}</span></div>${s?`<div style="height:8px;border-radius:4px;background:var(--bd);margin:8px 0"><div style="height:8px;border-radius:4px;background:${s.m>=8?"#dc2626":s.m>=5?"var(--pri)":"#d97706"};width:${s.m*10}%"></div></div><p style="font-size:14px">${sug(s)}</p>`:""}<div style="height:8px"></div><div class="row"><button class="btn sec sm" onclick="startFb('${a.id}')">Registrar</button>${a.zap?`<a class="btn sec sm" target="_blank" rel="noopener" href="${wa(a.zap,"Oi "+a.nome.split(" ")[0]+"! Como foi o treino? De 1 a 10, qual foi o seu esforço? Sentiu alguma dor?")}">Pedir feedback</a>`:""}</div></div>`}).join("")||'<div class="card mut">Cadastre alunos para acompanhar o feedback.</div>'}
-<h2>Histórico</h2>${F.map(f=>`<div class="card"><div class="row sp"><b>${esc(nomeA(f.aluno))}</b><span class="mut">${new Date(f.data).toLocaleDateString("pt-BR")}</span></div><p>RPE ${f.rpe}/10 • ${RPEL[f.rpe]}${f.dor?" • [[alert]] dor":""}</p>${f.txt?`<p class="mut">${esc(f.txt)}</p>`:""}</div>`).join("")||'<p class="mut">Nenhum feedback registrado.</p>'}`}
-function startFb(id){fd={aluno:id||S.alunos[0].id,rpe:0,dor:false,txt:""};ui.sheet="fbNovo";render()}
-function fbSheet(){return `<div class="row sp"><h1>Registrar feedback</h1><button class="x" onclick="closeSheet()">Fechar</button></div>
-<label>Aluno</label><select onchange="fd.aluno=this.value">${S.alunos.map(a=>`<option value="${a.id}" ${a.id===fd.aluno?"selected":""}>${esc(a.nome)}</option>`).join("")}</select>
-<label>Esforço do treino (1 = muito leve, 10 = máximo)</label>
-<div class="chips" style="flex-wrap:wrap;overflow:visible">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="chip ${fd.rpe===n?"on":""}" style="min-width:52px" onclick="fd.rpe=${n};render()">${n}</button>`).join("")}</div>
-<p class="mut" style="margin-bottom:10px">${fd.rpe?RPEL[fd.rpe]:"Toque em um número"}</p>
-<button class="chip ${fd.dor?"on":""}" style="margin-bottom:10px" onclick="fd.dor=!fd.dor;render()">[[alert]] Sentiu dor ou desconforto</button>
-<label>Comentário do aluno</label><textarea rows="3" oninput="fd.txt=this.value">${esc(fd.txt)}</textarea>
-<button class="btn" onclick="saveFb()">Salvar feedback</button>`}
-function saveFb(){if(!fd.rpe)return toast("Escolha o esforço de 1 a 10");S.fb.push({id:uid(),aluno:fd.aluno,rpe:fd.rpe,dor:fd.dor,txt:fd.txt.trim(),data:new Date().toISOString()});save();ui.sheet=null;render();toast("Feedback salvo [[check]]")}
-render();
-</script></body></html>
+
+ const saved=JSON.parse(localStorage.getItem("fitpro")||"null");
+
+ if(saved&&typeof saved==="object"&&!Array.isArray(saved)){
+
+  S={...DEFAULT_STATE,...saved,
+
+   perfil:{...DEFAULT_STATE.perfil,...(saved.perfil&&typeof saved.perfil==="object"?saved.perfil:{})},
+
+   alunos:Array.isArray(saved.alunos)?saved.alunos:[],
+
+   treinos:Array.isArray(saved.treinos)?saved.treinos:[],
+
+   modelos:Array.isArray(saved.modelos)?saved.modelos:[],
+
+   custom:Array.isArray(saved.custom)?saved.custom:[],
+
+   media:saved.media&&typeof saved.media==="object"&&!Array.isArray(saved.media)?saved.media:{},
+
+   fb:Array.isArray(saved.fb)?saved.fb:[]
+
+  };
+
+ }
+
+}catch(e){console.warn("Não foi possível carregar os dados salvos:",e)}
+
+const save=()=>{try{localStorage.setItem("fitpro",JSON.stringify(S))}catch(e){toast("Não foi possível salvar: armazenamento cheio")}};
+
+let ui={tab:"home",sheet:null,id:null,grp:"Peito",draft:null,tpl:0,q:""};
+
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
+
+const esc=s=>noEmo(String(s??"")).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const ini=n=>String(n||"").trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+
+function toast(m){const t=$("#toast");t.innerHTML=fin(m);t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)}
+
+const wa=(z,t)=>{let d=(z||"").replace(/\D/g,"");if(d&&d.length<=11)d="55"+d;return`https://wa.me/${d}?text=${encodeURIComponent(noEmo(t))}`};
+
+function copy(t){try{navigator.clipboard.writeText(noEmo(t)).then(()=>toast("Copiado!"),()=>toast("Selecione e copie o texto"))}catch(e){toast("Selecione e copie o texto")}}
+
+function txt(t){const a=S.alunos.find(x=>x.id===t.aluno);return`${t.nome} – ${a?a.nome:""}\n\n`+t.itens.map((e,i)=>`${i+1}. ${e.n}: ${e.s}x${e.r} (descanso ${e.d}s)`).join("\n")+`\n\nQualquer dúvida, me chame!\n— Luan Forma`}
+
+function go(t){ui.tab=t;ui.sheet=null;render()}
+
+function render(){
+
+const A=S.alunos,T=S.treinos;let v="";
+
+if(ui.tab==="home"){
+
+const sem=!S.perfil.nome||!S.perfil.zap;
+
+v=`${brand()}<h1>Olá${S.perfil.nome?", "+esc(S.perfil.nome.split(" ")[0]):""}</h1><p class="mut">O que você quer fazer agora?</p>
+
+<div class="row" style="margin:16px 0"><div class="card stat"><b>${A.length}</b><span class="mut">alunos</span></div><div class="card stat"><b>${T.length}</b><span class="mut">treinos</span></div></div>
+
+<button class="btn" onclick="openSheet('novoAluno')">[[plus]] Cadastrar aluno</button>
+
+<div style="height:10px"></div>
+
+<button class="btn sec" onclick="${A.length?"startTreino()":"toast('Cadastre um aluno primeiro')"}">[[list]] Prescrever treino</button>
+
+<div style="height:10px"></div>
+
+<button class="btn sec" onclick="go('ia')">[[spark]] Gerar treino com IA</button>
+
+<div style="height:10px"></div>
+
+<button class="btn sec" onclick="go('divulgar')">[[mega]] Divulgar meu trabalho</button>
+
+${sem?`<div class="card" style="margin-top:16px"><b>Falta pouco!</b><p class="mut">Complete seu perfil em “Divulgar” para gerar posts prontos.</p></div>`:""}`}
+
+if(ui.tab==="alunos"){
+
+v=`<div class="row sp"><h1>Alunos</h1><button class="btn sm" onclick="openSheet('novoAluno')">[[plus]] Novo</button></div>
+
+<input id="q" placeholder="Buscar aluno…" value="${esc(ui.q)}" oninput="ui.q=this.value;$('#lista').innerHTML=lista()"><div id="lista">${lista()}</div>`}
+
+if(ui.tab==="treinos"){
+
+v=`<div class="row sp"><h1>Treinos</h1><button class="btn sm" onclick="${A.length?"startTreino()":"toast('Cadastre um aluno primeiro')"}">[[plus]] Novo</button></div>`+(T.length?T.slice().reverse().map(t=>{const a=A.find(x=>x.id===t.aluno);return`<div class="card" onclick="ui.id='${t.id}';openSheet('treino')"><b>${esc(t.nome)}</b><p class="mut">${esc(a?a.nome:"—")} • ${t.itens.length} exercícios</p></div>`}).join(""):`<div class="card mut">Nenhum treino ainda. Toque em “Novo” para prescrever o primeiro.</div>`)}
+
+if(ui.tab==="divulgar"){
+
+const p=S.perfil,post=TPL[ui.tpl](p);
+
+v=`<h1>Divulgar</h1><p class="mut">Preencha uma vez e gere posts prontos.</p><div style="height:12px"></div>
+
+<label>Seu nome</label><input value="${esc(p.nome)}" oninput="S.perfil.nome=this.value;save()" onchange="render()">
+
+<label>WhatsApp</label><input inputmode="tel" placeholder="(42) 99999-9999" value="${esc(p.zap)}" oninput="S.perfil.zap=this.value;save()" onchange="render()">
+
+<label>Especialidade</label><input placeholder="Ex.: emagrecimento, hipertrofia" value="${esc(p.esp)}" oninput="S.perfil.esp=this.value;save()" onchange="render()">
+
+<label>Cidade</label><input value="${esc(p.cidade)}" oninput="S.perfil.cidade=this.value;save()" onchange="render()">
+
+<h2>Escolha um modelo</h2><div class="chips[...]
